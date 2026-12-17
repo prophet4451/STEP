@@ -31,3 +31,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# STEP 本地数据
+data/records.json
