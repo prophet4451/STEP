@@ -31,11 +31,22 @@ python step.py delete 2
 
 数据保存在 `data/records.json`（不会提交到 Git）。
 
+## 图形界面（GUI）
+
+也可以不敲命令，直接打开桌面窗口：
+
+```bash
+python gui.py
+```
+
+窗口上方填写运动类型、时长、距离、日期、备注，点「添加记录」；中间表格显示所有记录；下方显示总次数/总时长/总距离/总热量；选中一行可以「删除所选」。数据与命令行版共用同一个 `data/records.json`。
+
 ## 文件结构
 
 ```
 STEP/
 ├── step.py            # 命令行入口：参数解析 + 打印
+├── gui.py             # 图形界面入口：tkinter 窗口
 ├── tracker.py         # 数据层：读写 JSON、增删、过滤、统计
 ├── calories.py        # 你的任务：热量估算模块（目前是骨架）
 ├── tests/

@@ -38,11 +38,22 @@ DEFAULT_MET = 4.0
 
 
 def met_for(activity: str) -> float:
-    # TODO: 写你的实现，参考文件开头的协议
-    raise NotImplementedError("met_for 还没实现")
+    activity = activity.strip().lower()
+    for keyword, met in KEYWORD_METS:
+        if keyword in activity:
+            return met
+    return DEFAULT_MET
 
 
 def estimate_calories(activity: str, minutes: float,
                       weight_kg: float = DEFAULT_WEIGHT_KG) -> int:
-    # TODO: 写你的实现，记得调用 met_for
-    raise NotImplementedError("estimate_calories 还没实现")
+    if minutes < 0:
+        raise ValueError("分钟数不能为负数")
+    if weight_kg <= 0:
+        raise ValueError("体重必须大于零")
+    met = met_for(activity)
+    kcal = met * weight_kg * (minutes / 60)
+    return int(round(kcal))
+
+        
+    
